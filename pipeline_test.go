@@ -4,11 +4,7 @@ import (
 "context"
 "testing"
 "time"
-
-```
 "lab2-pipeline"
-
-```
 
 )
 
@@ -17,7 +13,6 @@ func TestPipelineSuccess(t *testing.T) {
 p := pipeline.New(4, 10)
 total := 50
 
-```
 ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 defer cancel()
 
@@ -39,8 +34,6 @@ for _, res := range results {
 	seen[res.BlockNumber] = true
 }
 
-```
-
 }
 
 // 2. 超时与 Context 取消测试（防协程泄漏）
@@ -48,7 +41,6 @@ func TestPipelineCancellation(t *testing.T) {
 p := pipeline.New(2, 5)
 total := 1000 // 大量任务，必然触发超时
 
-```
 // 设置极短的 30ms 超时
 ctx, cancel := context.WithTimeout(context.Background(), 30*time.Millisecond)
 defer cancel()
@@ -62,7 +54,4 @@ if err == nil {
 if len(results) >= total {
 	t.Fatalf("pipeline did not stop on context cancel, processed %d", len(results))
 }
-
-```
-
 }
