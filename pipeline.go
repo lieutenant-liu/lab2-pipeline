@@ -46,5 +46,4 @@ func (p *Pipeline) Execute(ctx context.Context, totalBlocks int) ([]TxResult, er
 	// TODO: 5. 聚合读取 resultChan，并监听 ctx.Done()，返回结果切片与可能发生的 context 错误
 
 	return nil, fmt.Errorf("pipeline not implemented")
-
 }
