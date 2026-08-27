@@ -70,7 +70,13 @@ func (p *Pipeline) Execute(ctx context.Context, totalBlocks int) ([]TxResult, er
 				WorkerID:    id,
 				Duration:    time.Since(bc.CreatedAt) + time.Duration(bc.TxCount)*20*time.Millisecond,
 			}
-			time.Sleep(10 * time.Millisecond)
+			timer := time.NewTimer(10 * time.Millisecond)
+			select {
+			case <-timer.C:
+			case <-ctx.Done():
+				timer.Stop()
+				return
+			}
 			select {
 			case <-ctx.Done():
 				return
@@ -96,9 +102,9 @@ func (p *Pipeline) Execute(ctx context.Context, totalBlocks int) ([]TxResult, er
 	// TODO: 5. 聚合读取 resultChan，并监听 ctx.Done()，返回结果切片与可能发生的 context 错误
 	Res := make([]TxResult, 0)
 	for r := range resultChan {
-		if r.Err != nil {
-			return nil, r.Err
-		}
+		//if r.Err != nil {
+		//	return nil, r.Err
+		//}
 		Res = append(Res, r)
 	}
 	//fmt.Println(len(Res))
